@@ -4,7 +4,7 @@ public class Strategy
 {
     private Type _type;
 
-    public Strategy(Type type)
+    protected Strategy(Type type)
     {
         _type = type;
     }
@@ -53,3 +53,24 @@ public class Strategy
         }
     }
 }
+
+public class TriangleStrategy : Strategy
+{ 
+    public TriangleStrategy() : base(Type.Triangle) { }
+}
+
+public class SquareStrategy : Strategy
+{
+    public SquareStrategy() : base(Type.Square) { }
+}
+
+public class PentagonStrategy : Strategy
+{
+    public PentagonStrategy() : base(Type.Pentagon) { }
+}
+
+public class HexagonStrategy : Strategy
+{
+    public HexagonStrategy() : base(Type.Hexagon) { }
+}
+

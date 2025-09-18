@@ -16,7 +16,7 @@ public class WidgetTest
     public void AWidgetCanDescribeItself()
     {
         var w = new Widget();
-        var s = new Strategy(Type.Square);
+        var s = new SquareStrategy();
         w.SetStrategy(s);
         w.Describe();
     }
@@ -25,7 +25,7 @@ public class WidgetTest
     public void AWidgetStartsAsATriangle()
     {
         var w = new Widget();
-        var s = new Strategy(Type.Triangle);
+        var s = new TriangleStrategy();
         w.SetStrategy(s);
         Assert.AreEqual("Triangle", w.Describe());
     }
@@ -45,7 +45,7 @@ public class WidgetTest
     public void AWidgetCanSetToBeATriangle()
     {
         var w = new Widget();
-        var s = new Strategy(Type.Square);
+        var s = new TriangleStrategy();
         w.SetStrategy(s);
     }
 
@@ -53,7 +53,7 @@ public class WidgetTest
     public void ATriangularWidgetDescribesItselfAsATriangle()
     {
         var w = new Widget();
-        var s = new Strategy(Type.Triangle);
+        var s = new TriangleStrategy();
         w.SetStrategy(s);
 
         Assert.AreEqual("Triangle", w.Describe());
@@ -62,14 +62,14 @@ public class WidgetTest
     [Test]
     public void ATriangularWidgetDrawsAsATriangle()
     {
-        VerifyCorrectNumberOfVertices(Type.Triangle, 3);
+        VerifyCorrectNumberOfVertices(new TriangleStrategy(), 3);
     }
 
     [Test]
     public void AWidgetCanSetToBeASquare()
     {
         var w = new Widget();
-        var s = new Strategy(Type.Square);
+        var s = new SquareStrategy();
         w.SetStrategy(s);
     }
 
@@ -77,7 +77,7 @@ public class WidgetTest
     public void ASquareWidgetDescribesItselfAsASquare()
     {
         var w = new Widget();
-        var s = new Strategy(Type.Square);
+        var s = new SquareStrategy();
         w.SetStrategy(s);
 
         Assert.AreEqual("Square", w.Describe());
@@ -86,14 +86,14 @@ public class WidgetTest
     [Test]
     public void ASquareWidgetDrawsAsASquare()
     {
-        VerifyCorrectNumberOfVertices(Type.Square, 4);
+        VerifyCorrectNumberOfVertices(new SquareStrategy(), 4);
     }
 
     [Test]
     public void AWidgetCanSetToBeAPentagon()
     {
         var w = new Widget();
-        var s = new Strategy(Type.Pentagon);
+        var s = new PentagonStrategy();
         w.SetStrategy(s);
     }
 
@@ -101,7 +101,7 @@ public class WidgetTest
     public void APentagonWidgetDescribesItselfAsAPentagon()
     {
         var w = new Widget();
-        var s = new Strategy(Type.Pentagon);
+        var s = new PentagonStrategy();
         w.SetStrategy(s);
 
         Assert.AreEqual("Pentagon", w.Describe());
@@ -110,14 +110,14 @@ public class WidgetTest
     [Test]
     public void APentagonWidgetDrawsAsAPentagon()
     {
-        VerifyCorrectNumberOfVertices(Type.Pentagon, 5);
+        VerifyCorrectNumberOfVertices(new PentagonStrategy(), 5);
     }
 
     [Test]
     public void AWidgetCanSetToBeAHexagon()
     {
         var w = new Widget();
-        var s = new Strategy(Type.Hexagon);
+        var s = new HexagonStrategy();
         w.SetStrategy(s);
     }
 
@@ -125,7 +125,7 @@ public class WidgetTest
     public void AHexagonWidgetDescribesItselfAsAHexagon()
     {
         var w = new Widget();
-        var s = new Strategy(Type.Hexagon);
+        var s = new HexagonStrategy();
         w.SetStrategy(s);
 
         Assert.AreEqual("Hexagon", w.Describe());
@@ -134,13 +134,12 @@ public class WidgetTest
     [Test]
     public void AHexagonWidgetDrawsAsAHexagon()
     {
-        VerifyCorrectNumberOfVertices(Type.Hexagon, 6);
+        VerifyCorrectNumberOfVertices(new HexagonStrategy(), 6);
     }
 
-    private static void VerifyCorrectNumberOfVertices(Type type, int vertices)
+    private static void VerifyCorrectNumberOfVertices(Strategy s, int vertices)
     {
         var w = new Widget();
-        var s = new Strategy(type);
         w.SetStrategy(s);
 
         var c = new Mock<ICanvas>();
