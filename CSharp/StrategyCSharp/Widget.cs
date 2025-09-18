@@ -2,25 +2,23 @@ namespace StrategyCSharp;
 
 public class Widget
 {
-    private Type type = Type.Triangle;
+    private Strategy strategy;
 
     public string Describe()
     { 
-        var strategy = new Strategy(type);
-        return strategy.Describe(type);
+        return strategy.Describe();
     }
 
-    public void SetType(Type type)
+    public void SetStrategy(Strategy strategy)
     {
-        this.type = type;
+        this.strategy = strategy;
     }
 
     public void Draw(ICanvas canvas)
     {
-        var strategy = new Strategy(type);
         canvas.DrawVertex(new Point(0, 0));
         canvas.DrawVertex(new Point(2, 0));
 
-        strategy.Draw(type, canvas);
+        strategy.Draw(canvas);
     }
 }

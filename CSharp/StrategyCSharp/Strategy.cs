@@ -9,30 +9,30 @@ public class Strategy
         _type = type;
     }
 
-    public string Describe(Type type)
+    public string Describe()
     {
-        if (type == Type.Triangle)
+        if (_type == Type.Triangle)
         {
             return "Triangle";
         }
-        else if (type == Type.Square)
+        else if (_type == Type.Square)
         {
             return "Square";
         }
-        else if (type == Type.Pentagon)
+        else if (_type == Type.Pentagon)
         {
             return "Pentagon";
         }
-        else if (type == Type.Hexagon)
+        else if (_type == Type.Hexagon)
         {
             return "Hexagon";
         }
         return "";
     }
 
-    public void Draw(Type type, ICanvas canvas)
+    public void Draw(ICanvas canvas)
     {
-        if (type == Type.Triangle)
+        if (_type == Type.Triangle)
         {
             canvas.DrawVertex(new Point(1, 2));
         }
@@ -41,7 +41,7 @@ public class Strategy
             canvas.DrawVertex(new Point(0, 2));
             canvas.DrawVertex(new Point(2, 2));
         }
-        switch (type)
+        switch (_type)
         {
             case Type.Pentagon:
                 canvas.DrawVertex(new Point(1, 3));
