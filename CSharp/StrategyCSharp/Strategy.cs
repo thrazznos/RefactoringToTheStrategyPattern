@@ -2,6 +2,13 @@
 
 public class Strategy
 {
+    private Type _type;
+
+    public Strategy(Type type)
+    {
+        _type = type;
+    }
+
     public string Describe(Type type)
     {
         if (type == Type.Triangle)
