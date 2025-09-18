@@ -5,24 +5,9 @@ public class Widget
     private Type type = Type.Triangle;
 
     public string Describe()
-    {
-        if (type == Type.Triangle)
-        {
-            return "Triangle";
-        }
-        else if (type == Type.Square)
-        {
-            return "Square";
-        }
-        else if (type == Type.Pentagon)
-        {
-            return "Pentagon";
-        }
-        else if (type == Type.Hexagon)
-        {
-            return "Hexagon";
-        }
-        return "";
+    { 
+        var strategy = new Strategy();
+        return strategy.Describe(type);
     }
 
     public void SetType(Type type)
