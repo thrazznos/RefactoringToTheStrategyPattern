@@ -16,30 +16,27 @@ public class WidgetTest
     public void AWidgetCanDescribeItself()
     {
         var w = new Widget();
-        var s = new SquareStrategy();
-        w.SetStrategy(s);
+        w.SetStrategy(new SquareStrategy());
         w.Describe();
     }
 
     [Test]
     public void AWidgetStartsAsATriangle()
     {
-        var w = new Widget();
-        var s = new TriangleStrategy();
-        w.SetStrategy(s);
+        var w = new Widget(new TriangleStrategy());
         Assert.AreEqual("Triangle", w.Describe());
     }
 
-    //[Test]
-    //public void AWidgetSTypeCanBeChangedAtRunTime()
-    //{
-    //    var w = new Widget();
-    //    var s = new Strategy(Type.Square);
-    //    Assert.AreEqual("Triangle", w.Describe());
-    //    w.SetStrategy(s);
-
-    //    Assert.AreEqual("Square", w.Describe());
-    //}
+    [Test]
+    public void AWidgetSTypeCanBeChangedAtRunTime()
+    {
+        var w = new Widget(new TriangleStrategy());
+        Assert.AreEqual("Triangle", w.Describe());
+        
+        var s = new SquareStrategy();
+        w.SetStrategy(s);
+        Assert.AreEqual("Square", w.Describe());
+    }
 
     [Test]
     public void AWidgetCanSetToBeATriangle()

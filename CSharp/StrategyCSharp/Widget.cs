@@ -4,6 +4,13 @@ public class Widget
 {
     private Strategy strategy;
 
+    public Widget() { }
+
+    public Widget(Strategy strategy)
+    {
+        this.strategy = strategy;
+    }
+
     public string Describe()
     { 
         return strategy.Describe();
